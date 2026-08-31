@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Guía interactiva sobre los 9 paradigmas de aprendizaje en Machine Learning e Inteligencia Artificial">
+    <title>Paradigmas ML/IA | Guía Interactiva</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════ MOBILE HEADER ═══════════════════════════════════ -->
+<header class="mobile-header">
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú de navegación">
+        <span></span><span></span><span></span>
+    </button>
+    <span class="mobile-logo">🧠 Paradigmas ML</span>
+    <button class="theme-toggle-btn" id="themeToggleMobile" aria-label="Cambiar tema">☀️</button>
+</header>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ═══════════════════════════════════ SIDEBAR ═══════════════════════════════════ -->
+<nav class="sidebar" id="sidebar" aria-label="Navegación principal">
+    <div class="sidebar-logo">
+        <span class="logo-emoji">🧠</span>
+        <div>
+            <div class="logo-title">Paradigmas</div>
+            <div class="logo-sub">Machine Learning / IA</div>
+        </div>
+    </div>
+
+    <div class="sidebar-body">
+        <p class="nav-section-label">Paradigmas</p>
+        <ul class="nav-list" role="list">
+            <li><a href="#supervisado" class="nav-link" data-target="supervisado">
+                <span class="nav-num">01</span><span class="nav-icon">📊</span>
+                <span class="nav-text">Supervisado</span>
+            </a></li>
+            <li><a href="#no-supervisado" class="nav-link" data-target="no-supervisado">
+                <span class="nav-num">02</span><span class="nav-icon">🔍</span>
+                <span class="nav-text">No Supervisado</span>
+            </a></li>
+            <li><a href="#semisupervisado" class="nav-link" data-target="semisupervisado">
+                <span class="nav-num">03</span><span class="nav-icon">🔀</span>
+                <span class="nav-text">Semisupervisado</span>
+            </a></li>
+            <li><a href="#autosupervisado" class="nav-link nav-featured" data-target="autosupervisado">
+                <span class="nav-num">04</span><span class="nav-icon">⭐</span>
+                <span class="nav-text">Autosupervisado</span>
+                <span class="featured-badge">DESTAC.</span>
+            </a></li>
+            <li><a href="#transfer-learning" class="nav-link" data-target="transfer-learning">
+                <span class="nav-num">05</span><span class="nav-icon">🔄</span>
+                <span class="nav-text">Transfer Learning</span>
+            </a></li>
+            <li><a href="#refuerzo" class="nav-link" data-target="refuerzo">
+                <span class="nav-num">06</span><span class="nav-icon">🏆</span>
+                <span class="nav-text">Por Refuerzo</span>
+            </a></li>
+            <li><a href="#rlhf" class="nav-link" data-target="rlhf">
+                <span class="nav-num">07</span><span class="nav-icon">🤝</span>
+                <span class="nav-text">RLHF / RLAIF</span>
+            </a></li>
+            <li><a href="#in-context" class="nav-link" data-target="in-context">
+                <span class="nav-num">08</span><span class="nav-icon">💬</span>
+                <span class="nav-text">In-Context</span>
+            </a></li>
+            <li><a href="#world-models" class="nav-link" data-target="world-models">
+                <span class="nav-num">09</span><span class="nav-icon">🌍</span>
+                <span class="nav-text">World Models</span>
+            </a></li>
+        </ul>
+    </div>
+
+    <div class="sidebar-footer">
+        <button class="theme-toggle-btn full" id="themeToggle" aria-label="Cambiar modo claro/oscuro">
+            <span id="themeIcon">☀️</span> <span>Cambiar tema</span>
+        </button>
+    </div>
+</nav>
+
+<!-- ═══════════════════════════════════ MAIN CONTENT ═══════════════════════════════════ -->
+<main class="main-content" id="mainContent">
+
+<!-- ── HERO ── -->
+<section class="hero" id="hero">
+    <div class="hero-inner">
+        <div class="hero-text">
+            <span class="hero-badge">🎓 Plataforma Educativa Interactiva</span>
+            <h1 class="hero-title">Paradigmas de Aprendizaje en <span class="gradient-text">Machine Learning</span></h1>
+            <p class="hero-desc">Explora los 9 paradigmas fundamentales del aprendizaje en IA — desde el supervisado clásico hasta los modelos del mundo — con simuladores interactivos y ejercicios colaborativos en tiempo real.</p>
+            <div class="hero-stats">
+                <div class="stat-pill"><strong>9</strong> Paradigmas</div>
+                <div class="stat-pill"><strong>3</strong> Simuladores</div>
+                <div class="stat-pill"><strong>1</strong> Ejercicio Colaborativo</div>
+            </div>
+            <a href="#supervisado" class="btn-primary">Comenzar exploración →</a>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+            <svg viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" class="hero-svg">
+                <defs>
+                    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#6366f1" stop-opacity="0.3"/>
+                        <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+                <circle cx="200" cy="160" r="120" fill="url(#glow)"/>
+                <!-- Nodes -->
+                <circle cx="200" cy="60" r="18" fill="#6366f1" opacity="0.9"/>
+                <circle cx="100" cy="130" r="14" fill="#8b5cf6" opacity="0.8"/>
+                <circle cx="300" cy="130" r="14" fill="#8b5cf6" opacity="0.8"/>
+                <circle cx="120" cy="220" r="12" fill="#06b6d4" opacity="0.8"/>
+                <circle cx="200" cy="240" r="20" fill="#f59e0b" opacity="0.9"/>
+                <circle cx="280" cy="220" r="12" fill="#06b6d4" opacity="0.8"/>
+                <circle cx="60" cy="180" r="10" fill="#10b981" opacity="0.7"/>
+                <circle cx="340" cy="180" r="10" fill="#10b981" opacity="0.7"/>
+                <!-- Connections -->
+                <line x1="200" y1="60" x2="100" y2="130" stroke="#6366f1" stroke-width="2" opacity="0.5"/>
+                <line x1="200" y1="60" x2="300" y2="130" stroke="#6366f1" stroke-width="2" opacity="0.5"/>
+                <line x1="100" y1="130" x2="120" y2="220" stroke="#8b5cf6" stroke-width="1.5" opacity="0.4"/>
+                <line x1="100" y1="130" x2="200" y2="240" stroke="#8b5cf6" stroke-width="1.5" opacity="0.4"/>
+                <line x1="300" y1="130" x2="280" y2="220" stroke="#8b5cf6" stroke-width="1.5" opacity="0.4"/>
+                <line x1="300" y1="130" x2="200" y2="240" stroke="#8b5cf6" stroke-width="1.5" opacity="0.4"/>
+                <line x1="100" y1="130" x2="60" y2="180" stroke="#06b6d4" stroke-width="1" opacity="0.3"/>
+                <line x1="300" y1="130" x2="340" y2="180" stroke="#06b6d4" stroke-width="1" opacity="0.3"/>
+                <!-- Text labels -->
+                <text x="200" y="65" text-anchor="middle" fill="white" font-size="9" font-family="Inter" font-weight="600">Input</text>
+                <text x="200" y="245" text-anchor="middle" fill="white" font-size="9" font-family="Inter" font-weight="600">Output</text>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 01 — APRENDIZAJE SUPERVISADO
+══════════════════════════════════════════════════════════ -->
+<section id="supervisado" class="paradigm-section">
+    <div class="section-header">
+        <div class="section-num-badge">01</div>
+        <div class="section-icon-large">📊</div>
+        <div>
+            <h2 class="section-title">Aprendizaje Supervisado</h2>
+            <p class="section-tagline">Aprender con etiquetas: el maestro siempre presente</p>
+        </div>
+    </div>
+
+    <div class="cards-grid">
+        <div class="card">
+            <div class="card-header"><span class="card-icon">📖</span> Definición</div>
+            <p>El modelo aprende a partir de <strong>datos etiquetados</strong> (pares entrada→salida), donde cada ejemplo incluye la respuesta correcta. El objetivo es aprender una función que mapee nuevas entradas a salidas correctas.</p>
+            <p>Es el paradigma más clásico y estudiado del ML. Requiere que humanos etiqueten los datos de entrenamiento.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><span class="card-icon">⚙️</span> ¿Cómo funciona?</div>
+            <p>El algoritmo recibe miles de pares (x, y). Para cada predicción ŷ, calcula un error respecto a y (función de pérdida). Luego ajusta sus parámetros internos (<em>pesos</em>) usando <strong>descenso de gradiente</strong> para minimizar ese error repetidamente.</p>
+        </div>
+
+        <div class="card card-example">
+            <div class="card-header"><span class="card-icon">💡</span> Ejemplo real</div>
+            <div class="example-tag">Filtro de spam</div>
+            <p>Se muestran al modelo miles de correos etiquetados como <code>spam</code> o <code>no spam</code>. El modelo aprende que ciertas palabras ("oferta gratis", "ganaste un premio") son indicadoras de spam. Luego clasifica correos nuevos automáticamente.</p>
+            <p><strong>Otros ejemplos:</strong> diagnóstico médico con imágenes etiquetadas, predicción de precios de casas, reconocimiento de voz.</p>
+        </div>
+
+        <div class="card card-diagram">
+            <div class="card-header"><span class="card-icon">🗺️</span> Diagrama</div>
+            <svg viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg" class="diagram-svg" aria-label="Diagrama de aprendizaje supervisado: datos etiquetados entran al modelo y producen predicciones">
+                <rect x="10" y="50" width="80" height="60" rx="8" fill="#334155" stroke="#6366f1" stroke-width="2"/>
+                <text x="50" y="72" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="Inter">Datos</text>
+                <text x="50" y="86" text-anchor="middle" fill="#6366f1" font-size="10" font-family="Inter" font-weight="600">(x, y)</text>
+                <text x="50" y="100" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="Inter">etiquetados</text>
+                <polygon points="100,80 115,74 115,86" fill="#6366f1"/>
+                <rect x="120" y="45" width="80" height="70" rx="8" fill="#1e293b" stroke="#8b5cf6" stroke-width="2"/>
+                <text x="160" y="72" text-anchor="middle" fill="#a78bfa" font-size="10" font-family="Inter" font-weight="600">Modelo</text>
+                <text x="160" y="87" text-anchor="middle" fill="#64748b" font-size="8" font-family="Inter">minimiza</text>
+                <text x="160" y="100" text-anchor="middle" fill="#64748b" font-size="8" font-family="Inter">pérdida</text>
+                <polygon points="210,80 225,74 225,86" fill="#8b5cf6"/>
+                <rect x="230" y="50" width="62" height="60" rx="8" fill="#334155" stroke="#10b981" stroke-width="2"/>
+                <text x="261" y="77" text-anchor="middle" fill="#10b981" font-size="10" font-family="Inter" font-weight="600">ŷ</text>
+                <text x="261" y="92" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="Inter">predicción</text>
+                <text x="150" y="140" text-anchor="middle" fill="#475569" font-size="8" font-family="Inter">↺ Ajuste de pesos hasta minimizar error</text>
+            </svg>
+        </div>
+    </div>
+
+    <div class="quiz-card">
+        <div class="quiz-header">🧩 Mini-ejercicio</div>
+        <p class="quiz-question">¿Cuál de los siguientes es un ejemplo de aprendizaje <strong>supervisado</strong>?</p>
+        <div class="quiz-options" data-quiz="q1" data-correct="b">
+            <button class="quiz-opt" data-val="a">A) Agrupar clientes en segmentos sin etiquetas previas</button>
+            <button class="quiz-opt" data-val="b">B) Predecir si un correo es spam usando correos previamente etiquetados</button>
+            <button class="quiz-opt" data-val="c">C) Un robot que aprende a caminar recibiendo puntos por avanzar</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q1"></div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 02 — APRENDIZAJE NO SUPERVISADO
+══════════════════════════════════════════════════════════ -->
+<section id="no-supervisado" class="paradigm-section">
+    <div class="section-header">
+        <div class="section-num-badge">02</div>
+        <div class="section-icon-large">🔍</div>
+        <div>
+            <h2 class="section-title">Aprendizaje No Supervisado</h2>
+            <p class="section-tagline">Descubrir estructura oculta sin guía humana</p>
+        </div>
+    </div>
+
+    <div class="cards-grid">
+        <div class="card">
+            <div class="card-header"><span class="card-icon">📖</span> Definición</div>
+            <p>El modelo aprende <strong>patrones y estructura</strong> en datos que <em>no tienen etiquetas</em>. Sin respuestas correctas, el algoritmo descubre agrupaciones, relaciones o representaciones por sí mismo.</p>
+            <p>Útil cuando etiquetar datos es costoso o imposible, o cuando queremos descubrir estructura desconocida.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><span class="card-icon">⚙️</span> ¿Cómo funciona?</div>
+            <p>Usa técnicas como <strong>clustering</strong> (K-means, DBSCAN) para agrupar datos similares, <strong>reducción de dimensionalidad</strong> (PCA, t-SNE) para visualizar datos complejos, y <strong>modelos generativos</strong> (VAEs, GANs) para aprender la distribución de los datos.</p>
+        </div>
+
+        <div class="card card-example">
+            <div class="card-header"><span class="card-icon">💡</span> Ejemplo real</div>
+            <div class="example-tag">Segmentación de clientes</div>
+            <p>Una empresa tiene datos de compras de 100.000 clientes sin etiquetas. Usando K-means, el algoritmo descubre automáticamente grupos: "compradores frecuentes", "buscadores de ofertas", "compradores estacionales". Permite personalizar estrategias de marketing.</p>
+        </div>
+
+        <div class="card card-diagram">
+            <div class="card-header"><span class="card-icon">🗺️</span> Diagrama</div>
+            <svg viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg" class="diagram-svg" aria-label="Diagrama de clustering: puntos dispersos se agrupan en clusters">
+                <!-- Scattered points -->
+                <circle cx="40" cy="40" r="5" fill="#6366f1" opacity="0.7"/>
+                <circle cx="55" cy="55" r="5" fill="#6366f1" opacity="0.7"/>
+                <circle cx="35" cy="65" r="5" fill="#6366f1" opacity="0.7"/>
+                <circle cx="150" cy="35" r="5" fill="#f59e0b" opacity="0.7"/>
+                <circle cx="165" cy="50" r="5" fill="#f59e0b" opacity="0.7"/>
+                <circle cx="145" cy="60" r="5" fill="#f59e0b" opacity="0.7"/>
+                <circle cx="260" cy="120" r="5" fill="#10b981" opacity="0.7"/>
+                <circle cx="275" cy="105" r="5" fill="#10b981" opacity="0.7"/>
+                <circle cx="250" cy="110" r="5" fill="#10b981" opacity="0.7"/>
+                <!-- Cluster circles -->
+                <circle cx="43" cy="53" r="28" fill="none" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+                <circle cx="154" cy="48" r="26" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+                <circle cx="262" cy="112" r="26" fill="none" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.6"/>
+                <!-- Labels -->
+                <text x="43" y="95" text-anchor="middle" fill="#6366f1" font-size="8" font-family="Inter">Grupo A</text>
+                <text x="154" y="85" text-anchor="middle" fill="#f59e0b" font-size="8" font-family="Inter">Grupo B</text>
+                <text x="262" y="148" text-anchor="middle" fill="#10b981" font-size="8" font-family="Inter">Grupo C</text>
+                <text x="150" y="158" text-anchor="middle" fill="#475569" font-size="8" font-family="Inter">K-means descubre grupos sin etiquetas</text>
+            </svg>
+        </div>
+    </div>
+
+    <div class="quiz-card">
+        <div class="quiz-header">🧩 Mini-ejercicio</div>
+        <p class="quiz-question">¿Qué técnica pertenece al aprendizaje <strong>no supervisado</strong>?</p>
+        <div class="quiz-options" data-quiz="q2" data-correct="c">
+            <button class="quiz-opt" data-val="a">A) Regresión logística para predecir si un paciente tiene una enfermedad</button>
+            <button class="quiz-opt" data-val="b">B) Red neuronal entrenada con fotos etiquetadas de perros y gatos</button>
+            <button class="quiz-opt" data-val="c">C) K-means para agrupar artículos de noticias por tema automáticamente</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q2"></div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 03 — APRENDIZAJE SEMISUPERVISADO
+══════════════════════════════════════════════════════════ -->
+<section id="semisupervisado" class="paradigm-section">
+    <div class="section-header">
+        <div class="section-num-badge">03</div>
+        <div class="section-icon-large">🔀</div>
+        <div>
+            <h2 class="section-title">Aprendizaje Semisupervisado</h2>
+            <p class="section-tagline">Lo mejor de dos mundos: pocas etiquetas, muchos datos</p>
+        </div>
+    </div>
+
+    <div class="cards-grid">
+        <div class="card">
+            <div class="card-header"><span class="card-icon">📖</span> Definición</div>
+            <p>Combina una <strong>pequeña cantidad de datos etiquetados</strong> con una <strong>gran cantidad de datos sin etiquetar</strong> para mejorar el rendimiento más allá de lo que lograría solo con los datos etiquetados.</p>
+            <p>Es especialmente valioso cuando etiquetar datos es costoso, lento o requiere experiencia especializada.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><span class="card-icon">⚙️</span> ¿Cómo funciona?</div>
+            <p>El modelo primero aprende de los pocos datos etiquetados. Luego usa la <strong>estructura de los datos no etiquetados</strong> para refinar su representación: asume que puntos cercanos en el espacio de características probablemente tienen la misma etiqueta (<em>hipótesis de continuidad</em>).</p>
+        </div>
+
+        <div class="card card-example">
+            <div class="card-header"><span class="card-icon">💡</span> Ejemplo real</div>
+            <div class="example-tag">Diagnóstico de imágenes médicas</div>
+            <p>Un hospital tiene 1.000 radiografías etiquetadas por médicos y 500.000 sin etiquetar. Con aprendizaje semisupervisado, el modelo aprende representaciones útiles de las 500K imágenes sin etiquetar y las refina con las 1K etiquetadas, logrando rendimiento cercano al supervisado con mucho menos trabajo de anotación.</p>
+        </div>
+
+        <div class="card card-diagram">
+            <div class="card-header"><span class="card-icon">🗺️</span> Diagrama</div>
+            <svg viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg" class="diagram-svg" aria-label="Diagrama semisupervisado: pocos puntos etiquetados y muchos sin etiquetar">
+                <!-- Unlabeled (grey) -->
+                <circle cx="60" cy="50" r="5" fill="#475569"/>
+                <circle cx="80" cy="70" r="5" fill="#475569"/>
+                <circle cx="50" cy="80" r="5" fill="#475569"/>
+                <circle cx="70" cy="95" r="5" fill="#475569"/>
+                <circle cx="200" cy="45" r="5" fill="#475569"/>
+                <circle cx="220" cy="60" r="5" fill="#475569"/>
+                <circle cx="210" cy="80" r="5" fill="#475569"/>
+                <circle cx="230" cy="90" r="5" fill="#475569"/>
+                <!-- Labeled (colored with border) -->
+                <circle cx="65" cy="65" r="7" fill="#6366f1" stroke="white" stroke-width="2"/>
+                <text x="76" y="62" fill="#6366f1" font-size="7" font-family="Inter" font-weight="600">✓ A</text>
+                <circle cx="215" cy="70" r="7" fill="#f59e0b" stroke="white" stroke-width="2"/>
+                <text x="226" y="67" fill="#f59e0b" font-size="7" font-family="Inter" font-weight="600">✓ B</text>
+                <!-- Legend -->
+                <circle cx="30" cy="135" r="5" fill="#475569"/>
+                <text x="40" y="138" fill="#94a3b8" font-size="8" font-family="Inter">Sin etiquetar (muchos)</text>
+                <circle cx="165" cy="135" r="7" fill="#6366f1" stroke="white" stroke-width="2"/>
+                <text x="178" y="138" fill="#94a3b8" font-size="8" font-family="Inter">Etiquetados (pocos)</text>
+            </svg>
+        </div>
+    </div>
+
+    <div class="quiz-card">
+        <div class="quiz-header">🧩 Mini-ejercicio</div>
+        <p class="quiz-question">¿Por qué el aprendizaje semisupervisado es especialmente valioso en la práctica?</p>
+        <div class="quiz-options" data-quiz="q3" data-correct="a">
+            <button class="quiz-opt" data-val="a">A) Reduce el costo de etiquetado aprovechando datos no etiquetados abundantes y baratos</button>
+            <button class="quiz-opt" data-val="b">B) Siempre supera al aprendizaje supervisado aunque tenga menos datos etiquetados</button>
+            <button class="quiz-opt" data-val="c">C) No necesita ningún dato etiquetado para funcionar correctamente</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q3"></div>
+    </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 04 — APRENDIZAJE AUTOSUPERVISADO  ★ DESTACADO ★
+══════════════════════════════════════════════════════════ -->
+<section id="autosupervisado" class="paradigm-section section-featured">
+    <div class="featured-glow" aria-hidden="true"></div>
+
+    <div class="section-header">
+        <div class="section-num-badge badge-featured">04</div>
+        <div class="section-icon-large">⭐</div>
+        <div>
+            <h2 class="section-title">Aprendizaje Autosupervisado</h2>
+            <p class="section-tagline">El modelo se enseña a sí mismo: la base de GPT, BERT y los LLMs modernos</p>
+        </div>
+        <span class="featured-label-big">SECCIÓN PRINCIPAL</span>
+    </div>
+
+    <!-- INTRO -->
+    <div class="auto-intro card card-featured-intro">
+        <p class="lead-text">El <strong>aprendizaje autosupervisado</strong> (self-supervised learning, SSL) es un paradigma donde el modelo genera sus propias señales de entrenamiento a partir de los datos crudos, sin necesidad de anotación humana. En lugar de necesitar que personas etiqueten millones de imágenes o textos, el modelo aprende <em>ocultando partes de los datos y aprendiéndolas a predecir</em>.</p>
+        <p>Es la tecnología que hace posible preentrenar modelos masivos como <strong>GPT</strong>, <strong>Claude</strong>, <strong>BERT</strong> o <strong>DALL-E</strong> usando cantidades astronómicas de texto e imágenes de internet — sin necesitar un solo humano que los etiquete.</p>
+    </div>
+
+    <!-- TABLA COMPARATIVA -->
+    <div class="subsection">
+        <h3 class="subsection-title">📊 Comparación con otros paradigmas</h3>
+        <div class="table-wrap">
+            <table class="comparison-table" aria-label="Tabla comparativa de paradigmas de aprendizaje">
+                <thead>
+                    <tr>
+                        <th>Paradigma</th>
+                        <th>Tipo de datos</th>
+                        <th>Etiquetas</th>
+                        <th>Escala posible</th>
+                        <th>Ejemplo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="pill pill-blue">Supervisado</span></td>
+                        <td>Pares (x, y)</td>
+                        <td>✅ Requeridas (humanas)</td>
+                        <td>🔴 Limitada (costoso)</td>
+                        <td>ImageNet (1.2M imgs etiquetadas)</td>
+                    </tr>
+                    <tr>
+                        <td><span class="pill pill-purple">No supervisado</span></td>
+                        <td>Solo x</td>
+                        <td>❌ No requeridas</td>
+                        <td>🟡 Media</td>
+                        <td>Clustering de documentos</td>
+                    </tr>
+                    <tr>
+                        <td><span class="pill pill-cyan">Semisupervisado</span></td>
+                        <td>Pares (x,y) + x</td>
+                        <td>⚠️ Muy pocas</td>
+                        <td>🟡 Media-alta</td>
+                        <td>Diagnóstico médico con pocas etiquetas</td>
+                    </tr>
+                    <tr class="row-featured">
+                        <td><span class="pill pill-gold">⭐ Autosupervisado</span></td>
+                        <td>Solo x</td>
+                        <td>🤖 Auto-generadas por el modelo</td>
+                        <td>🟢 Masiva (internet)</td>
+                        <td>GPT (billones de tokens), MAE (millones de imágenes)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="key-idea-box">
+            <span class="key-icon">💡</span>
+            <strong>Idea central:</strong> El modelo mismo crea el "problema de examen" a partir de los datos. Por ejemplo, oculta una palabra y debe predecirla. Al aprender a hacerlo bien, desarrolla una comprensión profunda del lenguaje sin que ningún humano haya dicho qué significa nada.
+        </div>
+    </div>
+
+    <!-- TÉCNICAS — TABS -->
+    <div class="subsection">
+        <h3 class="subsection-title">🔧 Principales técnicas</h3>
+        <div class="tabs-container">
+            <div class="tabs-nav" role="tablist">
+                <button class="tab-btn active" data-tab="pretexto" role="tab" aria-selected="true">📋 Tareas de Pretexto</button>
+                <button class="tab-btn" data-tab="masked" role="tab" aria-selected="false">🎭 Modelado Enmascarado</button>
+                <button class="tab-btn" data-tab="contrastivo" role="tab" aria-selected="false">⚡ Aprendizaje Contrastivo</button>
+                <button class="tab-btn" data-tab="autoregresivo" role="tab" aria-selected="false">📝 Modelado Autoregresivo</button>
+            </div>
+
+            <div class="tab-content active" id="tab-pretexto">
+                <h4>Tareas de Pretexto (Pretext Tasks)</h4>
+                <p>Se diseña una tarea artificial (<em>pretext task</em>) que el modelo debe resolver usando los propios datos sin etiquetas. Al resolver la tarea de pretexto, el modelo aprende representaciones útiles que luego se transfieren a tareas reales (<em>downstream tasks</em>).</p>
+                <div class="technique-examples">
+                    <div class="technique-card">
+                        <div class="technique-icon">🔄</div>
+                        <h5>Predicción de Rotación</h5>
+                        <p>Se rota una imagen 0°, 90°, 180° o 270° y el modelo debe predecir el ángulo. Para hacerlo bien, debe entender qué es "arriba" en una imagen — aprendiendo conceptos semánticos sin etiquetas.</p>
+                    </div>
+                    <div class="technique-card">
+                        <div class="technique-icon">🧩</div>
+                        <h5>Jigsaw Puzzle</h5>
+                        <p>Se divide la imagen en parches, se mezclan, y el modelo predice la permutación correcta. Para resolverlo, debe entender las relaciones espaciales entre partes de la imagen.</p>
+                    </div>
+                    <div class="technique-card">
+                        <div class="technique-icon">🎨</div>
+                        <h5>Colorización</h5>
+                        <p>Se convierte la imagen a escala de grises y el modelo predice los colores originales. Esto fuerza al modelo a entender el contenido semántico (el cielo es azul, el pasto verde).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-masked">
+                <h4>Modelado de Tokens Enmascarados (Masked Modeling)</h4>
+                <p>Se ocultan aleatoriamente partes de la entrada (palabras, parches de imagen, frames de audio) y el modelo debe predecirlos usando el contexto circundante. Es una forma muy poderosa de autosupervisión.</p>
+                <div class="technique-examples">
+                    <div class="technique-card">
+                        <div class="technique-icon">🎭</div>
+                        <h5>BERT (2018, Google)</h5>
+                        <p>Enmascara el 15% de las palabras en texto: <em>"El [MASK] es el animal más rápido"</em>. El modelo aprende a predecirlas. Resultado: una representación tan rica del lenguaje que al ajustarse para tareas como análisis de sentimientos, supera a todos los métodos anteriores.</p>
+                        <code class="code-example">Entrada: "El [MASK] juega en el parque"<br>Predicción: gato (82%), perro (11%), niño (5%)...</code>
+                    </div>
+                    <div class="technique-card">
+                        <div class="technique-icon">🖼️</div>
+                        <h5>Masked Autoencoders — MAE (2021, Meta)</h5>
+                        <p>Aplica la misma idea a imágenes: enmascara el 75% de los parches de una imagen y entrena un autoencoder a reconstruirlos. Aprende representaciones visuales de altísima calidad.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-contrastivo">
+                <h4>Aprendizaje Contrastivo (Contrastive Learning)</h4>
+                <p>En lugar de predecir tokens ocultos, el modelo aprende a que representaciones de <strong>vistas diferentes del mismo dato</strong> (augmentaciones) queden cercanas en un espacio vectorial, mientras que representaciones de datos distintos queden lejos.</p>
+                <div class="technique-examples">
+                    <div class="technique-card">
+                        <div class="technique-icon">🔗</div>
+                        <h5>SimCLR (2020, Google)</h5>
+                        <p>Toma una imagen, genera dos versiones (recortada, rotada, con color cambiado). El modelo aprende que ambas deben tener el mismo embedding. Una imagen de perro siempre tiene embedding similar a otras vistas del mismo perro, pero diferente al de un gato.</p>
+                        <div class="contrast-diagram">
+                            <span class="pair-pos">🐕 vista1 ↔ 🐕 vista2 = <strong>acercar</strong></span>
+                            <span class="pair-neg">🐕 perro ↔ 🐱 gato = <strong>alejar</strong></span>
+                        </div>
+                    </div>
+                    <div class="technique-card">
+                        <div class="technique-icon">🏃</div>
+                        <h5>MoCo (2019, Meta)</h5>
+                        <p>Momentum Contrast: mantiene un banco de embeddings negativos para comparar durante el entrenamiento, haciéndolo mucho más eficiente en memoria que SimCLR.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-autoregresivo">
+                <h4>Modelado Autoregresivo / Predictivo</h4>
+                <p>El modelo predice el <strong>siguiente elemento</strong> en una secuencia dado el contexto anterior. Es la forma de autosupervisión más simple y poderosa para texto, y la base de todos los GPT y LLMs modernos.</p>
+                <div class="technique-examples">
+                    <div class="technique-card">
+                        <div class="technique-icon">📝</div>
+                        <h5>GPT / Modelos de Lenguaje Causales</h5>
+                        <p>Dado el texto <em>"El gato se subió al"</em>, el modelo debe predecir la siguiente palabra. Con billones de estos ejemplos, aprende gramática, hechos del mundo, razonamiento y mucho más — todo sin una sola etiqueta humana.</p>
+                        <code class="code-example">Contexto: "El gato se subió al ___"<br>Predicciones: árbol (45%), tejado (30%), sofá (15%)...</code>
+                    </div>
+                    <div class="technique-card">
+                        <div class="technique-icon">🎵</div>
+                        <h5>Aplicación en audio y visión</h5>
+                        <p>El mismo principio se aplica en audio (predecir el siguiente frame de audio en wav2vec 2.0) y en video (predecir frames futuros). Cualquier dato secuencial puede usarse sin etiquetas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTEXTO HISTÓRICO -->
+    <div class="subsection">
+        <h3 class="subsection-title">📅 Contexto histórico e importancia</h3>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2013</div>
+                <div class="timeline-content">Word2Vec (Google): primeras representaciones de texto autosupervisadas que demuestran que el contexto codifica semántica.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2018</div>
+                <div class="timeline-content">BERT y GPT-1: el "momento AlexNet" del NLP. El preentrenamiento autosupervisado supera al estado del arte supervisado en casi todas las tareas de lenguaje.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2020</div>
+                <div class="timeline-content">SimCLR, MoCo, BYOL: el aprendizaje contrastivo conquista la visión por computador, igualando al supervisado en benchmarks de ImageNet.</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2021–hoy</div>
+                <div class="timeline-content">GPT-3, CLIP, MAE, GPT-4, Claude, Llama: el autosupervisado es ahora el estándar de preentrenamiento de todos los grandes modelos de IA. Sin él, los LLMs no existirían.</div>
+            </div>
+        </div>
+        <div class="key-idea-box">
+            <span class="key-icon">🏗️</span>
+            <strong>¿Por qué es tan importante?</strong> El aprendizaje autosupervisado resuelve el cuello de botella más grande del ML: la escasez de datos etiquetados. Internet tiene billones de textos, imágenes y audios sin etiquetas. Con SSL, todo ese contenido se convierte en material de entrenamiento.
+        </div>
+    </div>
+
+    <!-- APLICACIONES -->
+    <div class="subsection">
+        <h3 class="subsection-title">🌍 Aplicaciones reales por dominio</h3>
+        <div class="apps-grid">
+            <div class="app-card">
+                <div class="app-icon">💬</div>
+                <h4>Lenguaje Natural</h4>
+                <p>GPT-4, Claude, Llama, Mistral — todos preentrenados autosupervisiamente en billones de tokens de texto web, libros y código. Tareas: generación, traducción, resumen, código, análisis.</p>
+            </div>
+            <div class="app-card">
+                <div class="app-icon">👁️</div>
+                <h4>Visión por Computador</h4>
+                <p>DINO, MAE, CLIP: modelos que aprenden representaciones visuales sin etiquetar imágenes. CLIP conecta imágenes y texto usando autosupervisión contrastiva.</p>
+            </div>
+            <div class="app-card">
+                <div class="app-icon">🎵</div>
+                <h4>Audio y Habla</h4>
+                <p>Wav2Vec 2.0 y HuBERT aprenden representaciones de audio sin transcripciones. Luego con solo 10 minutos de audio etiquetado, superan modelos supervisados entrenados con 1000 horas.</p>
+            </div>
+            <div class="app-card">
+                <div class="app-icon">🤖</div>
+                <h4>Robótica</h4>
+                <p>Robots que aprenden representaciones de su entorno visual y motor sin supervisión humana, facilitando la generalización a nuevos entornos y tareas.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- VENTAJAS Y LIMITACIONES -->
+    <div class="subsection">
+        <h3 class="subsection-title">⚖️ Ventajas y limitaciones</h3>
+        <div class="two-cols">
+            <div class="pros-card">
+                <h4>✅ Ventajas</h4>
+                <ul>
+                    <li>No requiere anotación humana masiva</li>
+                    <li>Puede usar <em>todos</em> los datos disponibles en internet</li>
+                    <li>Las representaciones aprendidas son transferibles a muchas tareas</li>
+                    <li>Escala: más datos → mejor modelo (ley de potencias)</li>
+                    <li>Captura conocimiento general del mundo</li>
+                </ul>
+            </div>
+            <div class="cons-card">
+                <h4>⚠️ Limitaciones / Retos</h4>
+                <ul>
+                    <li>Enorme costo computacional (GPT-4: millones de dólares)</li>
+                    <li>Propaga sesgos presentes en datos de entrenamiento</li>
+                    <li>Difícil de evaluar: ¿qué aprendió exactamente?</li>
+                    <li>Requiere fine-tuning supervisado para tareas específicas</li>
+                    <li>Hallucinations: el modelo puede "predecir" cosas incorrectas</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- GLOSARIO -->
+    <div class="subsection">
+        <h3 class="subsection-title">📚 Glosario de términos clave</h3>
+        <div class="glossary-grid">
+            <div class="gloss-item"><strong>Pretext Task</strong> — Tarea artificial diseñada para aprender representaciones útiles sin etiquetas (ej. predecir rotación, completar palabras).</div>
+            <div class="gloss-item"><strong>Embedding</strong> — Vector numérico de baja dimensión que representa un dato (texto, imagen) capturando su semántica.</div>
+            <div class="gloss-item"><strong>Augmentation</strong> — Transformación aplicada a un dato (recorte, rotación, cambio de color) que preserva su identidad semántica.</div>
+            <div class="gloss-item"><strong>Contrastive Loss</strong> — Función de pérdida que penaliza embeddings similares de datos diferentes y recompensa embeddings similares de vistas del mismo dato.</div>
+            <div class="gloss-item"><strong>Preentrenamiento</strong> — Fase inicial de entrenamiento masivo autosupervisado. Produce un modelo base general.</div>
+            <div class="gloss-item"><strong>Fine-tuning</strong> — Ajuste del modelo preentrenado para una tarea específica con pocos datos etiquetados.</div>
+            <div class="gloss-item"><strong>Token</strong> — Unidad mínima de texto (subpalabra, carácter) que procesa un LLM.</div>
+            <div class="gloss-item"><strong>Representación</strong> — Vector interno del modelo que codifica el "entendimiento" de un dato.</div>
+        </div>
+    </div>
+
+    <!-- ════ SIMULADORES ════ -->
+    <div class="simulators-section">
+        <h3 class="section-title-big">🔬 Simuladores Interactivos</h3>
+        <p class="simulators-intro">Experimenta en tu propio navegador cómo funciona el aprendizaje autosupervisado sin escribir una sola línea de código.</p>
+
+        <!-- SIMULADOR 1: Token Masking -->
+        <div class="simulator-card" id="sim-masking">
+            <div class="sim-header">
+                <span class="sim-number">Simulador 1</span>
+                <h4 class="sim-title">🎭 Predicción de Token Enmascarado (estilo BERT)</h4>
+                <p class="sim-desc">Así aprende BERT: ve una oración con palabras ocultas y debe predecirlas usando el contexto. Intenta adivinar la palabra antes de revelar las probabilidades del modelo.</p>
+            </div>
+
+            <div class="sim-body">
+                <div class="sentence-display" id="sentenceDisplay" aria-live="polite"></div>
+                <div class="sim-controls">
+                    <input type="text" id="maskGuess" class="sim-input" placeholder="Escribe tu predicción aquí..." aria-label="Tu predicción para la palabra enmascarada" maxlength="30"/>
+                    <button class="btn-sim" id="btnReveal">Revelar predicciones del modelo →</button>
+                    <button class="btn-sim-secondary" id="btnNextSentence">Siguiente frase ↻</button>
+                </div>
+                <div class="probabilities-chart" id="probabilitiesChart" style="display:none" aria-live="polite"></div>
+                <div class="sim-explanation" id="maskingExplanation" style="display:none">
+                    <strong>🧠 ¿Qué acabas de simular?</strong> BERT aprende exactamente esto: toma millones de frases, enmascara palabras al azar y aprende a predecirlas. No necesita que nadie le diga el significado de las palabras — lo infiere del contexto. Después de aprender a predecir millones de palabras, tiene una comprensión profunda del lenguaje.
+                </div>
+            </div>
+        </div>
+
+        <!-- SIMULADOR 2: Contrastive Learning -->
+        <div class="simulator-card" id="sim-contrastive">
+            <div class="sim-header">
+                <span class="sim-number">Simulador 2</span>
+                <h4 class="sim-title">⚡ Aprendizaje Contrastivo en 2D</h4>
+                <p class="sim-desc">Visualiza cómo SimCLR acerca los embeddings de datos similares y aleja los de datos diferentes. Observa cómo puntos de la misma clase se agrupan tras el entrenamiento.</p>
+            </div>
+
+            <div class="sim-body">
+                <div class="contrastive-controls">
+                    <div class="legend-row">
+                        <span class="dot-legend" style="background:#6366f1">●</span> Perros (3 vistas)
+                        <span class="dot-legend" style="background:#f59e0b; margin-left:16px">●</span> Gatos (3 vistas)
+                        <span class="dot-legend" style="background:#10b981; margin-left:16px">●</span> Pájaros (3 vistas)
+                    </div>
+                    <div class="btn-row">
+                        <button class="btn-sim" id="btnShuffle">🔀 Desordenar embeddings</button>
+                        <button class="btn-sim btn-train" id="btnTrain">▶ Simular entrenamiento contrastivo</button>
+                        <button class="btn-sim-secondary" id="btnReset">↺ Reiniciar</button>
+                    </div>
+                </div>
+                <div class="canvas-wrap">
+                    <canvas id="contrastiveCanvas" width="560" height="360" aria-label="Visualización 2D del espacio de embeddings"></canvas>
+                    <div class="canvas-label-x">Dimensión 1 del embedding</div>
+                    <div class="canvas-label-y">Dimensión 2</div>
+                </div>
+                <div class="sim-status" id="contrastiveStatus">Estado: Embeddings iniciales desordenados. Presiona "Simular entrenamiento".</div>
+                <div class="sim-explanation" id="contrastiveExplanation" style="display:none">
+                    <strong>🧠 ¿Qué acabas de simular?</strong> SimCLR y MoCo hacen exactamente esto a escala: entrenan una red neuronal para que todas las vistas (augmentaciones) de una misma imagen queden próximas en el espacio de embeddings, mientras que imágenes de clases distintas se alejan. Nadie le dijo al modelo qué es un perro — aprendió por contraste.
+                </div>
+            </div>
+        </div>
+
+        <!-- SIMULADOR 3: Jigsaw Pretext Task -->
+        <div class="simulator-card" id="sim-jigsaw">
+            <div class="sim-header">
+                <span class="sim-number">Simulador 3</span>
+                <h4 class="sim-title">🧩 Tarea de Pretexto: Puzzle Jigsaw</h4>
+                <p class="sim-desc">Los modelos de visión se preentrenan reordenando parches mezclados de imágenes. Tú eres el "modelo": ordena los 9 parches para reconstruir la imagen original haciendo clic para seleccionar y luego clic en la posición destino.</p>
+            </div>
+
+            <div class="sim-body">
+                <div class="jigsaw-info">
+                    <span id="jigsawMoves">Movimientos: 0</span>
+                    <span id="jigsawStatus">Reordena los parches para completar la imagen</span>
+                </div>
+                <div class="jigsaw-wrap">
+                    <div class="jigsaw-grid" id="jigsawGrid" role="grid" aria-label="Puzzle jigsaw - haz clic para seleccionar y mover piezas"></div>
+                    <div class="jigsaw-preview">
+                        <p class="preview-label">Imagen objetivo:</p>
+                        <div class="jigsaw-target" id="jigsawTarget"></div>
+                    </div>
+                </div>
+                <div class="btn-row">
+                    <button class="btn-sim" id="btnShuffleJigsaw">🔀 Mezclar piezas</button>
+                    <button class="btn-sim-secondary" id="btnSolveJigsaw">💡 Mostrar solución</button>
+                </div>
+                <div class="jigsaw-success" id="jigsawSuccess" style="display:none">
+                    🎉 ¡Completado!
+                </div>
+                <div class="sim-explanation" id="jigsawExplanation" style="display:none">
+                    <strong>🧠 ¿Qué acabas de simular?</strong> En la tarea Jigsaw de Noroozi et al. (2016), el modelo recibe parches mezclados de imágenes y aprende a predecir la permutación correcta. Para resolver el puzzle, necesita entender las relaciones espaciales, texturas y semántica — aprendiendo todo esto sin una sola etiqueta humana. Así funciona una tarea de pretexto.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════ EJERCICIO COLABORATIVO ════ -->
+    <div class="collaborative-section" id="collab-section">
+        <div class="collab-header">
+            <span class="collab-badge">🤝 EN VIVO</span>
+            <h3 class="collab-title">Ejercicio Colaborativo: Clasificación de Pares Contrastivos</h3>
+            <p class="collab-desc">Aprende aprendizaje contrastivo en grupo. Crea una sala, comparte el código con tus compañeros y clasifiquen juntos si los pares de datos son <em>positivos</em> (similar, deben estar cerca) o <em>negativos</em> (distintos, deben estar lejos).</p>
+        </div>
+
+        <div class="firebase-warning" id="firebaseWarning">
+            <p>⚙️ <strong>Configuración necesaria:</strong> El ejercicio colaborativo usa Firebase Realtime Database. Para activarlo, sigue las instrucciones de <a href="docs/guia-despliegue.md" target="_blank">guia-despliegue.md</a> (Sección 6) para crear tu proyecto Firebase gratuito y reemplaza las credenciales en <code>js/collaborative.js</code>.</p>
+            <p>Mientras tanto, puedes usar el modo <strong>local (individual)</strong> — todas las preguntas funcionan, solo que sin sincronización en tiempo real.</p>
+            <button class="btn-sim" id="btnLocalMode">Usar modo local →</button>
+        </div>
+
+        <div class="collab-lobby" id="collabLobby" style="display:none">
+            <div class="lobby-actions">
+                <div class="action-block">
+                    <h4>Crear nueva sala</h4>
+                    <input type="text" id="creatorName" class="sim-input" placeholder="Tu nombre" maxlength="20" aria-label="Tu nombre para crear la sala"/>
+                    <button class="btn-sim btn-create" id="btnCreateRoom">Crear sala 🚀</button>
+                </div>
+                <div class="action-sep">— o —</div>
+                <div class="action-block">
+                    <h4>Unirse a una sala</h4>
+                    <input type="text" id="joinCode" class="sim-input" placeholder="Código de sala (ej. ABC123)" maxlength="6" aria-label="Código de sala"/>
+                    <input type="text" id="joinerName" class="sim-input" placeholder="Tu nombre" maxlength="20" aria-label="Tu nombre para unirte"/>
+                    <button class="btn-sim" id="btnJoinRoom">Unirse →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="collab-room" id="collabRoom" style="display:none">
+            <div class="room-info">
+                <div class="room-code-display">
+                    Código de sala: <strong id="displayRoomCode">—</strong>
+                    <button class="btn-copy" id="btnCopyLink" aria-label="Copiar enlace de la sala">📋 Copiar enlace</button>
+                </div>
+                <div class="participants-list" id="participantsList"></div>
+            </div>
+
+            <div class="collab-exercise" id="collabExercise">
+                <div class="exercise-progress">
+                    Pregunta <span id="currentQ">1</span> de <span id="totalQ">5</span>
+                    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+                </div>
+
+                <div class="pair-question" id="pairQuestion">
+                    <div class="pair-item" id="pairItemA"></div>
+                    <div class="pair-vs">VS</div>
+                    <div class="pair-item" id="pairItemB"></div>
+                </div>
+
+                <p class="pair-prompt">¿Son un <strong>par positivo</strong> (similar, mismo contexto) o <strong>par negativo</strong> (diferente)?</p>
+                <div class="pair-buttons">
+                    <button class="btn-pair btn-positive" id="btnPositive">✅ Par Positivo — deben estar CERCA</button>
+                    <button class="btn-pair btn-negative" id="btnNegative">❌ Par Negativo — deben estar LEJOS</button>
+                </div>
+
+                <div class="live-results" id="liveResults"></div>
+            </div>
+
+            <div class="collab-results" id="collabResults" style="display:none">
+                <h4>📊 Resultados del grupo</h4>
+                <div id="resultsContent"></div>
+                <button class="btn-sim" id="btnNewGame">↺ Nuevo ejercicio</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz de la sección -->
+    <div class="quiz-card">
+        <div class="quiz-header">🧩 Mini-ejercicio</div>
+        <p class="quiz-question">En el aprendizaje autosupervisado, ¿cómo obtiene el modelo sus señales de entrenamiento?</p>
+        <div class="quiz-options" data-quiz="q4" data-correct="b">
+            <button class="quiz-opt" data-val="a">A) Pide a humanos que etiqueten los datos antes de entrenar</button>
+            <button class="quiz-opt" data-val="b">B) Oculta partes de los datos y aprende a predecirlas a partir del contexto</button>
+            <button class="quiz-opt" data-val="c">C) Usa datos previamente etiquetados por otros modelos supervisados</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q4"></div>
+    </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 05 — TRANSFER LEARNING Y FINE-TUNING
+══════════════════════════════════════════════════════════ -->
+<section id="transfer-learning" class="paradigm-section">
+    <div class="section-header">
+        <div class="section-num-badge">05</div>
+        <div class="section-icon-large">🔄</div>
+        <div>
+            <h2 class="section-title">Transfer Learning y Fine-tuning</h2>
+            <p class="section-tagline">Reutilizar conocimiento: aprende una vez, aplica en muchos lugares</p>
+        </div>
+    </div>
+
+    <div class="cards-grid">
+        <div class="card">
+            <div class="card-header"><span class="card-icon">📖</span> Definición</div>
+            <p>Técnica donde un modelo <strong>preentrenado en una tarea grande y general</strong> es reutilizado y adaptado (<em>fine-tuned</em>) para una tarea específica más pequeña. El conocimiento adquirido en la tarea general se transfiere a la tarea destino.</p>
+            <p>Reduce drásticamente la cantidad de datos y cómputo necesario para la tarea destino.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><span class="card-icon">⚙️</span> ¿Cómo funciona?</div>
+            <p>Se toma un modelo base (ej. BERT, ResNet-50) con millones de parámetros ya ajustados. Se "congela" parte de sus capas y se añade una pequeña cabeza de clasificación. Con pocos datos etiquetados de la tarea destino, se hace <em>fine-tuning</em> de las últimas capas. El modelo base actúa como un extractor de características potente.</p>
+        </div>
+
+        <div class="card card-example">
+            <div class="card-header"><span class="card-icon">💡</span> Ejemplo real</div>
+            <div class="example-tag">Modelo de atención al cliente</div>
+            <p>Una empresa toma GPT-4 (preentrenado en billones de tokens de texto general) y lo ajusta con 10.000 conversaciones de atención al cliente de su industria. En días y con un costo mínimo, obtiene un asistente especializado — sin tener que entrenar un modelo desde cero.</p>
+        </div>
+
+        <div class="card card-diagram">
+            <div class="card-header"><span class="card-icon">🗺️</span> Diagrama</div>
+            <svg viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg" class="diagram-svg" aria-label="Transfer learning: modelo base preentrenado se adapta a tarea destino">
+                <rect x="5" y="30" width="95" height="100" rx="8" fill="#1e293b" stroke="#6366f1" stroke-width="2"/>
+                <text x="52" y="52" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="Inter">Modelo base</text>
+                <text x="52" y="67" text-anchor="middle" fill="#6366f1" font-size="9" font-family="Inter" font-weight="600">GPT / BERT</text>
+                <text x="52" y="82" text-anchor="middle" fill="#64748b" font-size="7" font-family="Inter">Preentrenado en</text>
+                <text x="52" y="94" text-anchor="middle" fill="#64748b" font-size="7" font-family="Inter">datos generales</text>
+                <text x="52" y="106" text-anchor="middle" fill="#64748b" font-size="7" font-family="Inter">masivos</text>
+                <polygon points="108,80 122,74 122,86" fill="#f59e0b"/>
+                <text x="115" y="70" text-anchor="middle" fill="#f59e0b" font-size="7" font-family="Inter">Fine-</text>
+                <text x="115" y="80" text-anchor="middle" fill="#f59e0b" font-size="7" font-family="Inter">tuning</text>
+                <rect x="128" y="30" width="95" height="100" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+                <text x="175" y="52" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="Inter">Modelo adaptado</text>
+                <text x="175" y="67" text-anchor="middle" fill="#10b981" font-size="9" font-family="Inter" font-weight="600">Tarea destino</text>
+                <text x="175" y="82" text-anchor="middle" fill="#64748b" font-size="7" font-family="Inter">Entrenado con</text>
+                <text x="175" y="94" text-anchor="middle" fill="#64748b" font-size="7" font-family="Inter">pocos datos</text>
+                <text x="175" y="106" text-anchor="middle" fill="#64748b" font-size="7" font-family="Inter">específicos</text>
+            </svg>
+        </div>
+    </div>
+
+    <div class="quiz-card">
+        <div class="quiz-header">🧩 Mini-ejercicio</div>
+        <p class="quiz-question">¿Cuál es la principal ventaja del Transfer Learning frente a entrenar desde cero?</p>
+        <div class="quiz-options" data-quiz="q5" data-correct="b">
+            <button class="quiz-opt" data-val="a">A) Elimina completamente la necesidad de datos de entrenamiento</button>
+            <button class="quiz-opt" data-val="b">B) Permite obtener buenos resultados en tareas específicas con muchos menos datos y cómputo</button>
+            <button class="quiz-opt" data-val="c">C) Siempre produce modelos más pequeños y eficientes en memoria</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q5"></div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 06 — APRENDIZAJE POR REFUERZO
+══════════════════════════════════════════════════════════ -->
+<section id="refuerzo" class="paradigm-section">
+    <div class="section-header">
+        <div class="section-num-badge">06</div>
+        <div class="section-icon-large">🏆</div>
+        <div>
+            <h2 class="section-title">Aprendizaje por Refuerzo</h2>
+            <p class="section-tagline">Aprender explorando: recompensas, castigos y estrategias óptimas</p>
+        </div>
+    </div>
+
+    <div class="cards-grid">
+        <div class="card">
+            <div class="card-header"><span class="card-icon">📖</span> Definición</div>
+            <p>Un <strong>agente</strong> aprende a tomar decisiones interactuando con un entorno, recibiendo <strong>recompensas</strong> (positivas o negativas) por sus acciones. El objetivo es encontrar una <em>política</em> (estrategia) que maximice la recompensa acumulada a largo plazo.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><span class="card-icon">⚙️</span> ¿Cómo funciona?</div>
+            <p>El agente observa el estado del entorno → toma una acción → recibe recompensa → actualiza su política. Algoritmos como <strong>Q-learning</strong>, <strong>PPO</strong> o <strong>A3C</strong> formalizan este ciclo. No hay datos etiquetados: la recompensa es la única señal de aprendizaje.</p>
+        </div>
+
+        <div class="card card-example">
+            <div class="card-header"><span class="card-icon">💡</span> Ejemplo real</div>
+            <div class="example-tag">AlphaGo / AlphaZero (DeepMind)</div>
+            <p>AlphaGo aprendió a jugar Go sin que nadie le dijera las reglas estratégicas — solo recibía +1 si ganaba y -1 si perdía. Tras millones de partidas contra sí mismo, desarrolló estrategias que vencieron al campeón mundial humano. Más tarde, AlphaZero aprendió ajedrez en 4 horas con el mismo principio.</p>
+        </div>
+
+        <div class="card card-diagram">
+            <div class="card-header"><span class="card-icon">🗺️</span> Diagrama</div>
+            <svg viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg" class="diagram-svg" aria-label="Ciclo del aprendizaje por refuerzo: agente, acción, entorno, recompensa">
+                <ellipse cx="70" cy="80" rx="50" ry="35" fill="#1e293b" stroke="#8b5cf6" stroke-width="2"/>
+                <text x="70" y="76" text-anchor="middle" fill="#a78bfa" font-size="10" font-family="Inter" font-weight="600">Agente</text>
+                <text x="70" y="90" text-anchor="middle" fill="#64748b" font-size="8" font-family="Inter">(política π)</text>
+                <ellipse cx="230" cy="80" rx="55" ry="35" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+                <text x="230" y="76" text-anchor="middle" fill="#34d399" font-size="10" font-family="Inter" font-weight="600">Entorno</text>
+                <text x="230" y="90" text-anchor="middle" fill="#64748b" font-size="8" font-family="Inter">(estado S)</text>
+                <path d="M 120 65 Q 150 30 180 65" fill="none" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow)"/>
+                <text x="150" y="28" text-anchor="middle" fill="#6366f1" font-size="8" font-family="Inter">Acción a</text>
+                <path d="M 180 95 Q 150 130 120 95" fill="none" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrow2)"/>
+                <text x="150" y="145" text-anchor="middle" fill="#f59e0b" font-size="8" font-family="Inter">Recompensa r + Estado S'</text>
+                <defs>
+                    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                        <path d="M0,0 L0,6 L8,3 z" fill="#6366f1"/>
+                    </marker>
+                    <marker id="arrow2" markerWidth="8" markerHeight="8" refX="2" refY="3" orient="auto">
+                        <path d="M8,0 L8,6 L0,3 z" fill="#f59e0b"/>
+                    </marker>
+                </defs>
+            </svg>
+        </div>
+    </div>
+
+    <div class="quiz-card">
+        <div class="quiz-header">🧩 Mini-ejercicio</div>
+        <p class="quiz-question">En el aprendizaje por refuerzo, ¿cuál es la señal de aprendizaje principal?</p>
+        <div class="quiz-options" data-quiz="q6" data-correct="c">
+            <button class="quiz-opt" data-val="a">A) Datos etiquetados por humanos con la acción correcta</button>
+            <button class="quiz-opt" data-val="b">B) La función de pérdida calculada sobre datos de entrenamiento</button>
+            <button class="quiz-opt" data-val="c">C) La señal de recompensa recibida del entorno tras cada acción</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q6"></div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 07 — RLHF Y RLAIF
+══════════════════════════════════════════════════════════ -->
+<section id="rlhf" class="paradigm-section">
+    <div class="section-header">
+        <div class="section-num-badge">07</div>
+        <div class="section-icon-large">🤝</div>
+        <div>
+            <h2 class="section-title">Alineación mediante RLHF y RLAIF</h2>
+            <p class="section-tagline">Hacer que la IA se comporte como los humanos quieren</p>
+        </div>
+    </div>
+
+    <div class="cards-grid">
+        <div class="card">
+            <div class="card-header"><span class="card-icon">📖</span> Definición</div>
+            <p><strong>RLHF</strong> (Reinforcement Learning from Human Feedback): afina modelos de lenguaje usando retroalimentación humana directa para alinearlos con valores y preferencias humanas. <strong>RLAIF</strong> usa otro modelo de IA como evaluador en lugar de humanos, reduciendo costos.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><span class="card-icon">⚙️</span> ¿Cómo funciona?</div>
+            <p>1. El LLM genera varias respuestas. 2. Humanos (o un modelo IA) las clasifican de mejor a peor. 3. Se entrena un <strong>modelo de recompensa</strong> para predecir estas preferencias. 4. El LLM se afina con RL (PPO) para maximizar esa recompensa. Resultado: respuestas más útiles, seguras y honestas.</p>
+        </div>
+
+        <div class="card card-example">
+            <div class="card-header"><span class="card-icon">💡</span> Ejemplo real</div>
+            <div class="example-tag">ChatGPT y Claude</div>
+            <p>OpenAI usó RLHF para transformar GPT-3 (potente pero inconsistente y a veces dañino) en ChatGPT (útil, inofensivo, honesto). Anthropic usa RLAIF con un modelo "Constitucional" que evalúa respuestas usando principios de IA, escalando el proceso sin cientos de evaluadores humanos.</p>
+        </div>
+
+        <div class="card card-diagram">
+            <div class="card-header"><span class="card-icon">🗺️</span> Diagrama</div>
+            <svg viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg" class="diagram-svg" aria-label="Pipeline de RLHF: LLM genera respuestas, humanos evalúan, modelo de recompensa aprende, LLM mejora">
+                <rect x="5" y="55" width="55" height="40" rx="6" fill="#1e293b" stroke="#6366f1" stroke-width="1.5"/>
+                <text x="32" y="72" text-anchor="middle" fill="#a78bfa" font-size="8" font-family="Inter" font-weight="600">LLM</text>
+                <text x="32" y="84" text-anchor="middle" fill="#64748b" font-size="7" font-family="Inter">base</text>
+                <polygon points="62,75 73,70 73,80" fill="#6366f1"/>
+                <rect x="75" y="50" width="60" height="50" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+                <text x="105" y="67" text-anchor="middle" fill="#fbbf24" font-size="8" font-family="Inter" font-weight="600">Humanos</text>
+                <text x="105" y="79" text-anchor="middle" fill="#64748b" font-size="7" font-family="Inter">clasifican</text>
+                <text x="105" y="90" text-anchor="middle" fill="#64748b" font-size="7" font-family="Inter">respuestas</text>
+                <polygon points="137,75 148,70 148,80" fill="#f59e0b"/>
+                <rect x="150" y="50" width="65" height="50" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+                <text x="182" y="67" text-anchor="middle" fill="#34d399" font-size="8" font-family="Inter" font-weight="600">Modelo de</text>
+                <text x="182" y="79" text-anchor="middle" fill="#34d399" font-size="8" font-family="Inter" font-weight="600">recompensa</text>
+                <polygon points="217,75 228,70 228,80" fill="#10b981"/>
+                <rect x="230" y="55" width="62" height="40" rx="6" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5"/>
+                <text x="261" y="72" text-anchor="middle" fill="#c4b5fd" font-size="8" font-family="Inter" font-weight="600">LLM</text>
+                <text x="261" y="84" text-anchor="middle" fill="#64748b" font-size="7" font-family="Inter">alineado</text>
+            </svg>
+        </div>
+    </div>
+
+    <div class="quiz-card">
+        <div class="quiz-header">🧩 Mini-ejercicio</div>
+        <p class="quiz-question">¿Cuál es el objetivo principal del RLHF en los modelos de lenguaje?</p>
+        <div class="quiz-options" data-quiz="q7" data-correct="b">
+            <button class="quiz-opt" data-val="a">A) Hacer que el modelo genere respuestas más largas y detalladas siempre</button>
+            <button class="quiz-opt" data-val="b">B) Alinear el comportamiento del modelo con los valores y preferencias humanas</button>
+            <button class="quiz-opt" data-val="c">C) Reducir el número de parámetros del modelo para hacerlo más eficiente</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q7"></div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 08 — APRENDIZAJE EN CONTEXTO
+══════════════════════════════════════════════════════════ -->
+<section id="in-context" class="paradigm-section">
+    <div class="section-header">
+        <div class="section-num-badge">08</div>
+        <div class="section-icon-large">💬</div>
+        <div>
+            <h2 class="section-title">Aprendizaje en Contexto (In-Context Learning)</h2>
+            <p class="section-tagline">Aprender de ejemplos en el prompt sin cambiar el modelo</p>
+        </div>
+    </div>
+
+    <div class="cards-grid">
+        <div class="card">
+            <div class="card-header"><span class="card-icon">📖</span> Definición</div>
+            <p>Capacidad de los LLMs de <strong>adaptarse a nuevas tareas</strong> incluyendo ejemplos o instrucciones directas en el prompt (<em>few-shot</em> o <em>zero-shot</em>), sin modificar los pesos del modelo. No es entrenamiento: el modelo infiere el patrón del contexto.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><span class="card-icon">⚙️</span> ¿Cómo funciona?</div>
+            <p>El modelo ve el prompt completo como contexto. Si incluye ejemplos de la forma "Entrada → Salida", el modelo infiere el patrón y lo aplica a la nueva entrada. Los pesos del modelo <strong>no cambian</strong> — es una propiedad emergente del preentrenamiento a gran escala sobre datos diversos.</p>
+        </div>
+
+        <div class="card card-example">
+            <div class="card-header"><span class="card-icon">💡</span> Ejemplo real</div>
+            <div class="example-tag">Few-shot con GPT-4</div>
+            <div class="code-block">
+                <code>Español → Francés:<br>
+"perro" → "chien"<br>
+"gato" → "chat"<br>
+"casa" → ___</code>
+            </div>
+            <p>GPT-4 responde "maison" sin haber sido reentrenado para esta tarea. Aprendió el patrón del contexto. Funciona para traducción, clasificación, extracción de datos, análisis de sentimientos — todo dentro del prompt.</p>
+        </div>
+
+        <div class="card card-diagram">
+            <div class="card-header"><span class="card-icon">🗺️</span> Diagrama</div>
+            <svg viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg" class="diagram-svg" aria-label="In-context learning: ejemplos en el prompt llevan al LLM a la respuesta correcta">
+                <rect x="5" y="10" width="175" height="130" rx="8" fill="#1e293b" stroke="#6366f1" stroke-width="1.5"/>
+                <text x="92" y="28" text-anchor="middle" fill="#6366f1" font-size="9" font-family="Inter" font-weight="600">PROMPT</text>
+                <rect x="15" y="34" width="155" height="16" rx="3" fill="#334155"/>
+                <text x="92" y="45" text-anchor="middle" fill="#10b981" font-size="8" font-family="Inter">Ej: "feliz" → positivo</text>
+                <rect x="15" y="55" width="155" height="16" rx="3" fill="#334155"/>
+                <text x="92" y="66" text-anchor="middle" fill="#10b981" font-size="8" font-family="Inter">Ej: "triste" → negativo</text>
+                <rect x="15" y="76" width="155" height="16" rx="3" fill="#475569"/>
+                <text x="92" y="87" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="Inter">Nueva: "emocionado" → ?</text>
+                <polygon points="185,75 200,69 200,81" fill="#8b5cf6"/>
+                <rect x="203" y="50" width="90" height="50" rx="8" fill="#1e293b" stroke="#8b5cf6" stroke-width="2"/>
+                <text x="248" y="70" text-anchor="middle" fill="#a78bfa" font-size="9" font-family="Inter" font-weight="600">LLM</text>
+                <text x="248" y="86" text-anchor="middle" fill="#10b981" font-size="10" font-family="Inter" font-weight="700">"positivo"</text>
+            </svg>
+        </div>
+    </div>
+
+    <div class="quiz-card">
+        <div class="quiz-header">🧩 Mini-ejercicio</div>
+        <p class="quiz-question">¿Se modifican los pesos del modelo durante el in-context learning?</p>
+        <div class="quiz-options" data-quiz="q8" data-correct="a">
+            <button class="quiz-opt" data-val="a">A) No — el modelo infiere el patrón del contexto sin ningún cambio en sus parámetros</button>
+            <button class="quiz-opt" data-val="b">B) Sí — los pesos se ajustan en tiempo real mientras lee el prompt</button>
+            <button class="quiz-opt" data-val="c">C) Solo se ajustan las últimas capas de atención del modelo</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q8"></div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     SECTION 09 — MODELOS DEL MUNDO
+══════════════════════════════════════════════════════════ -->
+<section id="world-models" class="paradigm-section">
+    <div class="section-header">
+        <div class="section-num-badge">09</div>
+        <div class="section-icon-large">🌍</div>
+        <div>
+            <h2 class="section-title">Modelos del Mundo (World Models)</h2>
+            <p class="section-tagline">Planificar en la imaginación: simular antes de actuar</p>
+        </div>
+    </div>
+
+    <div class="cards-grid">
+        <div class="card">
+            <div class="card-header"><span class="card-icon">📖</span> Definición</div>
+            <p>Modelos que aprenden una <strong>representación interna del entorno</strong> — cómo funciona el mundo — permitiendo <em>simular consecuencias de acciones</em> sin ejecutarlas en el mundo real. Actúan como un "modelo mental" del agente.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><span class="card-icon">⚙️</span> ¿Cómo funciona?</div>
+            <p>El agente aprende un modelo de transición p(s'|s,a): dado el estado actual s y una acción a, predice el estado futuro s'. Con este modelo, puede "imaginar" miles de trayectorias posibles y seleccionar la mejor acción sin interactuar con el entorno real — siendo mucho más eficiente en datos.</p>
+        </div>
+
+        <div class="card card-example">
+            <div class="card-header"><span class="card-icon">💡</span> Ejemplo real</div>
+            <div class="example-tag">DreamerV3 (DeepMind, 2023)</div>
+            <p>DreamerV3 aprende a jugar docenas de videojuegos imaginando millones de partidas en su modelo interno, sin ejecutarlas realmente. Logra el rendimiento humano en juegos como Minecraft con 100x menos interacciones con el entorno real que RL tradicional. También funciona en robótica y control.</p>
+        </div>
+
+        <div class="card card-diagram">
+            <div class="card-header"><span class="card-icon">🗺️</span> Diagrama</div>
+            <svg viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg" class="diagram-svg" aria-label="Modelo del mundo: agente planifica usando modelo interno antes de actuar en el mundo real">
+                <rect x="10" y="30" width="90" height="100" rx="8" fill="#1e293b" stroke="#8b5cf6" stroke-width="2"/>
+                <text x="55" y="52" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="Inter">Mundo Real</text>
+                <text x="55" y="68" text-anchor="middle" fill="#475569" font-size="22" font-family="Inter">🌍</text>
+                <text x="55" y="110" text-anchor="middle" fill="#64748b" font-size="7" font-family="Inter">Observaciones</text>
+                <polygon points="106,80 118,74 118,86" fill="#6366f1" opacity="0.6"/>
+                <rect x="120" y="30" width="90" height="100" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,3"/>
+                <text x="165" y="52" text-anchor="middle" fill="#fbbf24" font-size="8" font-family="Inter" font-weight="600">Modelo Interno</text>
+                <text x="165" y="68" text-anchor="middle" fill="#475569" font-size="22" font-family="Inter">🧠</text>
+                <text x="165" y="88" text-anchor="middle" fill="#64748b" font-size="7" font-family="Inter">Simula futuros</text>
+                <text x="165" y="100" text-anchor="middle" fill="#64748b" font-size="7" font-family="Inter">posibles</text>
+                <polygon points="215,80 227,74 227,86" fill="#10b981"/>
+                <rect x="228" y="50" width="64" height="60" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+                <text x="260" y="74" text-anchor="middle" fill="#34d399" font-size="8" font-family="Inter" font-weight="600">Acción</text>
+                <text x="260" y="87" text-anchor="middle" fill="#34d399" font-size="8" font-family="Inter" font-weight="600">óptima</text>
+                <path d="M 260 110 Q 260 145 55 130" fill="none" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5" marker-end="url(#arrowBack)"/>
+                <defs><marker id="arrowBack" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><circle cx="3" cy="3" r="2.5" fill="#6366f1"/></marker></defs>
+            </svg>
+        </div>
+    </div>
+
+    <div class="quiz-card">
+        <div class="quiz-header">🧩 Mini-ejercicio</div>
+        <p class="quiz-question">¿Qué ventaja principal tienen los World Models frente al aprendizaje por refuerzo tradicional?</p>
+        <div class="quiz-options" data-quiz="q9" data-correct="c">
+            <button class="quiz-opt" data-val="a">A) Requieren más datos reales para aprender correctamente</button>
+            <button class="quiz-opt" data-val="b">B) Solo funcionan en videojuegos, no en entornos reales</button>
+            <button class="quiz-opt" data-val="c">C) Pueden planificar simulando consecuencias en su modelo interno sin interactuar con el entorno real</button>
+        </div>
+        <div class="quiz-feedback" id="fb-q9"></div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-logo">🧠 Paradigmas ML/IA</div>
+        <p>Plataforma educativa interactiva • Contenido en español • Universidad del Putumayo</p>
+        <p class="footer-note">⭐ Sección destacada: <a href="#autosupervisado">Aprendizaje Autosupervisado</a></p>
+    </div>
+</footer>
+
+</main><!-- end main-content -->
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+<!-- App scripts -->
+<script src="js/app.js"></script>
+<script src="js/simulators.js"></script>
+<script src="js/collaborative.js"></script>
+</body>
+</html>
