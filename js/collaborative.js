@@ -13,13 +13,13 @@
 
 /* ── Firebase config — REEMPLAZA CON TUS CREDENCIALES ── */
 const FIREBASE_CONFIG = {
-  apiKey:            "TU_API_KEY_AQUI",
-  authDomain:        "TU_PROYECTO.firebaseapp.com",
-  databaseURL:       "https://TU_PROYECTO-default-rtdb.firebaseio.com",
-  projectId:         "TU_PROYECTO",
-  storageBucket:     "TU_PROYECTO.appspot.com",
-  messagingSenderId: "000000000000",
-  appId:             "1:000000000000:web:0000000000000000"
+  apiKey:            "AIzaSyC1MJ8CreYltqP1pTrKB1RE7ey-Rq5f4rE",
+  authDomain:        "ml-paradigmas-collab.firebaseapp.com",
+  databaseURL:       "https://ml-paradigmas-collab-default-rtdb.firebaseio.com",
+  projectId:         "ml-paradigmas-collab",
+  storageBucket:     "ml-paradigmas-collab.firebasestorage.app",
+  messagingSenderId: "323232742631",
+  appId:             "1:323232742631:web:de047fd367885e580c7642"
 };
 
 const FIREBASE_CONFIGURED = !FIREBASE_CONFIG.apiKey.startsWith('TU_');
